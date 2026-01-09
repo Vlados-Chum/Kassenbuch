@@ -1,0 +1,82 @@
+@use "sass:math";
+@import "global/reset";
+@import "global/functions";
+@import "global/fonts";
+@import "global/vars";
+@import "global/components";
+@import "global/header";
+@import "global/footer";
+@import "global/home";
+
+html {
+   scroll-behavior: smooth;
+}
+
+body {
+	width: 100%;
+	font-family: $mainFontFamily;
+	position: relative;
+	background-color: $whiteColor;
+}
+
+.wrapper {
+	position: relative;
+   overflow: clip;
+   min-height: 100%;
+   display: flex;
+   flex-direction: column;
+	& > main {
+   	flex-grow: 1;
+	}
+}
+
+[class$="__container"] {
+	max-width: $containerWidth + px;
+	padding-inline: 15px;
+	margin-inline: auto;
+}
+
+h1 {
+   font-family: $mainFontFamily;
+   font-weight: $bold;
+   @include adaptiveValue('font-size', $h1, 28);
+   line-height: 1.2;
+   color: $whiteColor;
+}
+
+h2 {
+   font-family: $mainFontFamily;
+   font-weight: $bold;
+   @include adaptiveValue('font-size', $h2, 24);
+   line-height: 1.2;
+   color: $titleColor;
+   @include adaptiveValue('margin-bottom', 40, 20);
+   text-align: center;
+}
+
+h3 {
+   font-family: $mainFontFamily;
+   font-weight: $bold;
+   @include adaptiveValue('font-size', $h3, 12);
+   line-height: 1.3;
+   color: $titleColor;
+   text-align: center;
+}
+
+h4 {
+   font-family: $mainFontFamily;
+   font-weight: $semiBold;
+   @include adaptiveValue('font-size', $h4, 10);
+   line-height: 1.4;
+   color: $textColor;
+   text-align: left;
+}
+
+p {
+   font-family: $mainFontFamily;
+   font-weight: $medium;
+   line-height: 1.4;
+   color: $textColor;
+   text-align: center;
+   @include adaptiveValue('font-size', 16, 10);
+}

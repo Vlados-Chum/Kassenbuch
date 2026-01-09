@@ -1,0 +1,18 @@
+// SOFTWARE
+
+.invoice {
+	@include adaptiveValue('margin-bottom', 120, 60);
+
+	.table {
+
+		&__item {
+			&.first {
+				justify-content: center;
+			}
+			&.green {
+            background: #e8f4ef;
+         }
+		}
+	}
+   
+}

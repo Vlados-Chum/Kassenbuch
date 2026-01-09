@@ -1,0 +1,17 @@
+// SERVICE
+
+.service {
+	@include adaptiveValue('margin-bottom', 120, 60);
+
+   .table {
+
+		&__item {
+			&.first {
+				justify-content: start;
+			}
+			&.brush {
+            background: #e8f4ef;
+         }
+		}
+	}
+}

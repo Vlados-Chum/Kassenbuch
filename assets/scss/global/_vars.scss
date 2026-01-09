@@ -1,0 +1,32 @@
+$minWidth: 360;
+$maxWidth: 1440;
+$maxWidthContainer: 1260;
+$containerPadding: 30;
+$containerWidth: $maxWidthContainer + $containerPadding;
+$pc: $containerWidth; 
+$tablet: 991.98px; 
+$mobile: 767.98px; 
+$mobileSmall: 479.98px; 
+
+%img {
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+}
+
+$titleColor: #141010;
+$textColor: #4B3D3D;
+$greenColor: #14A685;
+$textGreenColor: #2AB198;
+$whiteColor: #FFFFFF;
+$tableColor: #FAFAFA;
+$mainFontFamily: "SF Pro Display";
+$urbanistFontFamily: "Urbanist";
+$regular: 400;
+$medium: 500;
+$semiBold: 600;
+$bold: 700;
+$h1: 52;
+$h2: 40;
+$h3: 20;
+$h4: 16;

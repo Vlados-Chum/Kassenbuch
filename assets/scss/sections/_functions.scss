@@ -1,0 +1,17 @@
+// SOFTWARE
+
+.functions {
+	@include adaptiveValue('margin-bottom', 120, 60);
+	.table {
+
+		&__item {
+			&.first {
+				justify-content: center;
+			}
+
+         &.brush {
+            background: #e8f4ef;
+         }
+		}
+	}
+}

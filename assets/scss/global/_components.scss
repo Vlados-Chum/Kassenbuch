@@ -1,0 +1,227 @@
+// Components
+
+// Buttons
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  @include adaptiveValue('gap', 8, 2);
+  @include adaptiveValue('padding-block', 8, 4);
+  @include adaptiveValue('padding-left', 14, 4);
+  @include adaptiveValue('padding-right', 14, 4);
+  background-color: $greenColor;
+  color: $whiteColor;
+  font-family: $mainFontFamily;
+  font-weight: $semiBold;
+  border: 1px solid $greenColor;
+  @include adaptiveValue('font-size', 16, 10);
+  line-height: 1.4;
+  border-radius: 100px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .3s ease-in-out;
+  hyphens: none;
+  outline: none;
+  @media (max-width: $mobileSmall) {
+      line-height: 1.1;
+   }
+  img {
+   @include adaptiveValue('width', 17, 10);
+   @include adaptiveValue('height', 16, 9);
+   @media (max-width: $mobileSmall) {
+      display: none;
+   }
+  }
+  &:hover {
+    background-color: #45df9f;
+    color: $whiteColor;
+  }
+}
+
+// Info-icon
+
+.info-icon {
+   display: inline-flex;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  position: absolute;
+  z-index: 20;
+  @include adaptiveValue('right', 26, 15);
+  top: 50%;
+  transform: translateY(-50%);
+  transition: all .3s ease-in-out;
+
+  &__img {
+    @extend %img;
+  }
+  &__text {
+    opacity: 0;
+    visibility: hidden;
+    @include adaptiveValue('width', 300, 200);
+    position: fixed;
+    color: $textColor;
+    top: 0;
+	 right: 22px;
+    background-color: $whiteColor;
+    padding: 8px 12px;
+    border: 1px solid $tableColor;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    transition: all .3s ease-in-out;
+    z-index: 9999 !important;
+  }
+  &__paragraph {
+    width: 100%;
+    @include adaptiveValue('font-size', 16, 10);
+    color: $textColor;
+    line-height: 1.4;
+    text-align: left !important;
+  }
+  &:hover .info-icon__text {
+    opacity: 1;
+    visibility: visible;
+	 z-index: 9999 !important;
+  }
+}
+
+// TABLE
+.table {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      column-gap: 8px;
+		// @media (max-width: $mobile) {
+		// 	grid-template-columns: repeat(4, minmax(0, 1fr));
+		// }
+      &__item {
+         position: relative;
+         background: $tableColor;
+         @include adaptiveValue('padding', 28, 4);
+         border-left: 2px solid transparent;
+         border-right: 2px solid transparent;
+			word-wrap: break-word;
+			hyphens: auto;
+			display: flex;
+         flex-direction: column;
+         justify-content: center;
+			align-items: center;
+			gap: 25px;
+			transition: border-color 0.3s ease;
+         &.first {
+            border-top: 2px solid transparent;
+            justify-content: start;
+            h3 {
+               @media (max-width: $mobileSmall) {
+                  min-height: 65px;
+               }
+            }
+         }
+         &.last {
+            border-bottom: 2px solid transparent;
+         }
+         &.active {
+            border-left: 2px solid #14A685;
+            border-right: 2px solid #14A685;
+            &.first {
+              	border-top: 2px solid #14A685;
+					border-top-left-radius: 16px;
+            	border-top-right-radius: 16px;
+            }
+            &.last {
+              	border-bottom: 2px solid #14A685;
+					border-bottom-left-radius: 16px;
+            	border-bottom-right-radius: 16px;
+            }
+         }
+         &-header {
+				text-align: left;
+            align-items: start;
+            justify-content: start;
+            gap: 0;
+            p { 
+                text-align: left;
+            }
+      	}
+         &-price {
+            position: relative;
+            background: #E8F4EF;
+            @include adaptiveValue('padding', 16, 4);
+            .table__item-info {
+               width: 100%;
+               display: flex;
+            }
+            .info-icon--grey {
+               position: relative;
+               left: 3px;
+               @include adaptiveValue('width', 18, 12);
+               @include adaptiveValue('height', 18, 12);
+               .info-icon__text {
+                  left: 100%;
+                  @include adaptiveValue('width', 240, 160);
+               }
+            }
+            p.val {
+               color: $textGreenColor;
+               @include adaptiveValue('font-size', 24, 12);
+               font-weight: $regular;
+               line-height: 1.25;
+            }
+            .crossed {
+               text-decoration: line-through;
+               color: var(--Main-Martini, #A79797);
+               text-align: center;
+               @include adaptiveValue('font-size', 18, 10);
+               font-weight: $semiBold;
+               line-height: normal;
+            }
+            .bold {
+               font-weight: $bold;
+            }
+         }
+         &-block {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+         }
+         &-info {
+            left: 0;
+            top: 0;
+         }
+      }
+		&__img {
+			max-width: 212px;
+			width: 100%;
+			height: auto;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			img {
+				@extend %img;
+			}
+			&-mark {
+				@include adaptiveValue('width', 24, 14);
+				@include adaptiveValue('font-size', 24, 14);
+				img {
+					@extend %img;
+				}
+			}
+			&-tuv {
+				@include adaptiveValue('width', 89, 50);
+				@include adaptiveValue('height', 101, 60);
+				img {
+					@extend %img;
+				}
+			}
+			&-badge {
+				@include adaptiveValue('width', 86, 50);
+				@include adaptiveValue('height', 86, 50);
+				img {
+					@extend %img;
+				}
+			}
+		}
+   }
